@@ -15,6 +15,9 @@ src/
     settings-bridge.js   syncs the settings (player style, options) into the page
     new-tab.js           Ctrl+click / middle-click opens shows and episodes in a new tab
     show-filter.js/css   genre filter on show pages (fetches the show's episodes from NTS's public API)
+    your-sound.js/css    "Your sound" page (experimental): playlist or artists -> matching NTS shows
+  background/
+    background.js        reads public Spotify playlists for Your sound (content scripts can't fetch other sites)
   popup/
     popup.html/css/js    the toolbar popup (player style switch)
 ```
