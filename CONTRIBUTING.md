@@ -14,6 +14,7 @@ src/
     redesign.css         the "Redesign" player style
     settings-bridge.js   syncs the settings (player style, options) into the page
     new-tab.js           Ctrl+click / middle-click opens shows and episodes in a new tab
+    show-filter.js/css   genre filter on show pages (fetches the show's episodes from NTS's public API)
   popup/
     popup.html/css/js    the toolbar popup (player style switch)
 ```
