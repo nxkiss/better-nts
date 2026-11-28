@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Better NTS",
   "version": "2.3.0",
-  "description": "A better episode player for NTS: full clickable tracklist, save any track, track skipping, volume, media keys, shortcuts, Ctrl+click to open in a new tab and an optional redesign.",
+  "description": "A better episode player for NTS: full clickable tracklist, save any track, track skipping, volume, media keys, shortcuts, Ctrl+click to open in a new tab, Your sound (find shows that match a Spotify playlist) and an optional redesign.",
   "homepage_url": "https://github.com/nxkiss/better-nts",
   "icons": {
     "16": "icons/icon-16.png",
@@ -11,6 +11,11 @@
     "128": "icons/icon-128.png"
   },
   "permissions": ["storage"],
+  "host_permissions": ["https://open.spotify.com/*"],
+  "background": {
+    "service_worker": "src/background/background.js",
+    "scripts": ["src/background/background.js"]
+  },
   "action": {
     "default_title": "Better NTS: player style",
     "default_popup": "src/popup/popup.html",
@@ -23,7 +28,7 @@
     {
       "matches": ["https://www.nts.live/*", "https://nts.live/*"],
       "js": ["src/content/settings-bridge.js", "src/content/new-tab.js"],
-      "css": ["src/content/player.css", "src/content/redesign.css"],
+      "css": ["src/content/player.css", "src/content/redesign.css", "src/content/your-sound.css"],
       "run_at": "document_start"
     },
     {
@@ -31,9 +36,14 @@
       "js": ["src/content/player.js"],
       "run_at": "document_idle",
       "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.nts.live/*", "https://nts.live/*"],
+      "js": ["src/content/your-sound.js"],
+      "run_at": "document_idle"
     }
   ],
-  "minimum_chrome_version": "111",
+  "minimum_chrome_version": "121",
   "browser_specific_settings": {
     "gecko": {
       "id": "better-nts@nxkiss",

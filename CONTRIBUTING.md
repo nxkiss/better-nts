@@ -14,6 +14,9 @@ src/
     redesign.css         the "Redesign" player style
     settings-bridge.js   syncs the settings (player style, options) into the page
     new-tab.js           Ctrl+click / middle-click opens shows and episodes in a new tab
+    your-sound.js/css    "Your sound" page (experimental): playlist or artists -> matching NTS shows
+  background/
+    background.js        reads public Spotify playlists for Your sound (content scripts can't fetch other sites)
   popup/
     popup.html/css/js    the toolbar popup (player style switch)
 ```
